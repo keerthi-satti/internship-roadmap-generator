@@ -1,0 +1,13 @@
+# IDE & Environment
+.vscode/
+.idea/
+*.log
+node_modules/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Project Specific
+*.env
+# If you have local keys in a separate file, add it here

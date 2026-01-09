@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternReady.ai - Get Hired at Top Tech Companies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Background Blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <div class="auth-box glass-card">
+            <h1 class="text-center" style="font-size: 2rem; margin-bottom: 0.5rem;">InternReady.ai</h1>
+            <p class="text-center mb-4">Your AI-Powered Path to Top Internships</p>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••">
+                </div>
+                <!-- Error Message Container -->
+                <div id="loginError" class="text-center" style="color: #ef4444; margin-bottom: 1rem; font-size: 0.875rem;"></div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+                <div class="text-center mt-4">
+                    <p style="font-size: 0.875rem;">New here? <span class="text-link" id="showSignup">Create an account</span></p>
+                </div>
+            </form>
+
+            <!-- Signup Form (Hidden by default) -->
+            <form id="signupForm" class="hidden">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" class="form-input" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" class="form-input" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" class="form-input" required placeholder="••••••••">
+                </div>
+                 <!-- Error Message Container -->
+                 <div id="signupError" class="text-center" style="color: #ef4444; margin-bottom: 1rem; font-size: 0.875rem;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%">Create Account</button>
+                <div class="text-center mt-4">
+                    <p style="font-size: 0.875rem;">Already have an account? <span class="text-link" id="showLogin">Sign In</span></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { loginUser, registerUser, monitorAuthState } from './auth.js';
+
+        // Monitor Auth State
+        monitorAuthState();
+
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const showSignupBtn = document.getElementById('showSignup');
+        const showLoginBtn = document.getElementById('showLogin');
+        const loginError = document.getElementById('loginError');
+        const signupError = document.getElementById('signupError');
+
+        // Toggle Forms
+        showSignupBtn.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+            loginError.textContent = '';
+        });
+
+        showLoginBtn.addEventListener('click', () => {
+            signupForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+            signupError.textContent = '';
+        });
+
+        // Handle Login
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            loginError.textContent = 'Signing in...';
+            
+            const result = await loginUser(email, password);
+            if (result.error) {
+                loginError.textContent = result.error;
+            } else {
+                loginError.textContent = 'Success!';
+            }
+        });
+
+        // Handle Signup
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                signupError.textContent = "Passwords do not match";
+                return;
+            }
+
+            signupError.textContent = 'Creating account...';
+            const result = await registerUser(email, password);
+            if (result.error) {
+                signupError.textContent = result.error;
+            } else {
+                signupError.textContent = 'Success!';
+            }
+        });
+    </script>
+</body>
+</html>

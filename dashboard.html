@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InternReady.ai</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="glass-card mb-4"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;">
+            <div style="font-weight: 700; font-size: 1.25rem;">InternReady.ai</div>
+            <button id="logoutBtn" class="btn btn-outline" style="font-size: 0.875rem; padding: 0.5rem 1rem;">Sign
+                Out</button>
+        </header>
+
+        <!-- Loading Initial State -->
+        <div id="appLoading" class="text-center" style="margin-top: 5rem;">
+            <div class="loading-spinner"></div>
+            <p>Loading your profile...</p>
+        </div>
+
+        <!-- Main Content Area (Hidden initially) -->
+        <main id="mainContent" class="hidden">
+
+            <!-- SECTION 1: ONBOARDING FORM (If no roadmap exists) -->
+            <div id="onboardingSection" class="glass-card hidden">
+                <div class="step-indicator">
+                    <div class="step-dot active" data-step="1">1</div>
+                    <div class="step-dot" data-step="2">2</div>
+                    <div class="step-dot" data-step="3">3</div>
+                    <div class="step-dot" data-step="4">4</div>
+                </div>
+
+                <form id="roadmapForm">
+                    <!-- Step 1: Academic -->
+                    <div class="form-step active" data-step="1">
+                        <h2 class="text-center">Academic Profile</h2>
+                        <div class="form-group">
+                            <label>Degree</label>
+                            <input type="text" value="B.Tech" disabled class="form-input"
+                                style="opacity: 0.7; cursor: not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label>Year of Study</label>
+                            <select name="year" class="form-input" required>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>CGPA Range</label>
+                            <select name="cgpa" class="form-input" required>
+                                <option value="9+">> 9.0</option>
+                                <option value="8-9">8.0 - 9.0</option>
+                                <option value="7-8">7.0 - 8.0</option>
+                                <option value="<7">
+                                    < 7.0</option>
+                            </select>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-primary next-step">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Career -->
+                    <div class="form-step" data-step="2">
+                        <h2 class="text-center">Career Goals</h2>
+                        <div class="form-group">
+                            <label>Target Role</label>
+                            <select name="role" class="form-input" required>
+                                <option value="Frontend Developer">Frontend Developer</option>
+                                <option value="Backend Developer">Backend Developer</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="Data Analyst">Data Analyst</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Target Company</label>
+                            <select name="company" class="form-input" required>
+                                <option value="Google">Google</option>
+                                <option value="Microsoft">Microsoft</option>
+                                <option value="Amazon">Amazon</option>
+                                <option value="Deloitte">Deloitte</option>
+                                <option value="Zoho">Zoho</option>
+                                <option value="Flipkart">Flipkart</option>
+                                <option value="Myntra">Myntra</option>
+                                <option value="Startup / Tech Co">Startup / Any Tech Company</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Timeline</label>
+                            <select name="timeline" class="form-input" required>
+                                <option value="3 months">3 Months</option>
+                                <option value="6 months">6 Months</option>
+                                <option value="12 months">12 Months</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button type="button" class="btn btn-outline prev-step">Back</button>
+                            <button type="button" class="btn btn-primary next-step">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Skills -->
+                    <div class="form-step" data-step="3">
+                        <h2 class="text-center">Skills & Experience</h2>
+                        <div class="form-group">
+                            <label>Existing Tech Skills</label>
+                            <input type="text" name="skills" class="form-input"
+                                placeholder="e.g. Python, Java, HTML, CSS">
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Projects</label>
+                            <input type="number" name="projectCount" class="form-input" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Soft Skills Rating (1-10)</label>
+                            <input type="range" name="softSkills" min="1" max="10" value="5" class="form-input"
+                                style="height: auto;">
+                            <div class="text-center" id="softSkillsValue">5</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button type="button" class="btn btn-outline prev-step">Back</button>
+                            <button type="button" class="btn btn-primary next-step">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Constraints -->
+                    <div class="form-step" data-step="4">
+                        <h2 class="text-center">Availability</h2>
+                        <div class="form-group">
+                            <label>Weekly Hours Available</label>
+                            <input type="number" name="hours" class="form-input" min="1" max="168" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Academic Workload</label>
+                            <select name="workload" class="form-input">
+                                <option value="Light">Light</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Heavy">Heavy (Exams approaching)</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button type="button" class="btn btn-outline prev-step">Back</button>
+                            <button type="submit" class="btn btn-primary">Generate Roadmap</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- LOADING SCREEN (Generation) -->
+            <div id="generationLoading" class="glass-card hidden text-center">
+                <div class="loading-spinner"></div>
+                <h2>Constructing your customized path...</h2>
+                <p>Analyzing company requirements vs your profile.</p>
+            </div>
+
+            <!-- SECTION 2: ROADMAP DISPLAY -->
+            <div id="roadmapSection" class="hidden">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+
+                    <!-- Left Column: The Roadmap -->
+                    <div class="glass-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem;">
+                            <h2>Your Internship Roadmap</h2>
+                            <button id="resetRoadmapBtn" class="btn btn-outline" style="font-size: 0.8rem;">Create
+                                New</button>
+                        </div>
+                        <div id="roadmapContent" class="markdown-body" style="color: #e2e8f0; line-height: 1.7;">
+                            <!-- Markdown injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Task Tracker -->
+                    <div>
+                        <div class="glass-card" style="position: sticky; top: 2rem;">
+                            <h3>Progress Tracker</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--text-secondary);">
+                                    <span>Completion</span>
+                                    <span id="progressText">0%</span>
+                                </div>
+                                <div
+                                    style="background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; margin-top: 0.5rem; overflow: hidden;">
+                                    <div id="progressBar"
+                                        style="background: var(--success); width: 0%; height: 100%; transition: width 0.3s ease;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 1.5rem 0;">
+
+                            <h4 style="margin-bottom: 1rem;">Actionable Tasks</h4>
+                            <div id="taskList" style="max-height: 500px; overflow-y: auto;">
+                                <!-- Tasks injected here -->
+                                <p class="text-center" style="color: var(--text-secondary);">No tasks generated yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Main Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
